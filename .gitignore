@@ -1,0 +1,21 @@
+# Datasets (download separately — see README)
+datasets/*/
+!datasets/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Outputs / logs
+*.log
+texput.log
+*.pth
+*.ckpt
+
+# Editor / OS / tooling
+.DS_Store
+.vscode/
+.idea/
+.omc/

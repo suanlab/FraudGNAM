@@ -1,0 +1,29 @@
+{
+  "dataset": "yelp",
+  "variants": {
+    "full": {
+      "peak_MB": 5560.79248046875,
+      "n_params": 143029
+    },
+    "no_highpass": {
+      "peak_MB": 5120.6513671875,
+      "n_params": 125614
+    },
+    "no_nce": {
+      "peak_MB": 5425.9267578125,
+      "n_params": 138837
+    },
+    "no_efi": {
+      "peak_MB": 4784.591796875,
+      "n_params": 112558
+    },
+    "order2": {
+      "peak_MB": 5094.61376953125,
+      "n_params": 125599
+    },
+    "order4": {
+      "peak_MB": 5558.451171875,
+      "n_params": 143029
+    }
+  }
+}

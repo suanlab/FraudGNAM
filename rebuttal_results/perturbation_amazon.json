@@ -1,0 +1,44 @@
+{
+  "dataset": "amazon",
+  "trial": 0,
+  "num_eval_nodes": 200,
+  "sigma_list": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "per_sigma": {
+    "0.01": {
+      "rho_mean": 0.9909999999999999,
+      "rho_median": 1.0,
+      "rho_std": 0.04603259714593563,
+      "rho_q10": 1.0,
+      "rho_q90": 1.0,
+      "top_component_match_rate": 0.98,
+      "n_nodes_evaluated": 200,
+      "n_noise_draws": 3
+    },
+    "0.05": {
+      "rho_mean": 0.9643333333333336,
+      "rho_median": 1.0,
+      "rho_std": 0.13513408978574662,
+      "rho_q10": 0.7999999999999999,
+      "rho_q90": 1.0,
+      "top_component_match_rate": 0.945,
+      "n_nodes_evaluated": 200,
+      "n_noise_draws": 3
+    },
+    "0.1": {
+      "rho_mean": 0.938,
+      "rho_median": 1.0,
+      "rho_std": 0.19430903221415108,
+      "rho_q10": 0.7999999999999999,
+      "rho_q90": 1.0,
+      "top_component_match_rate": 0.9166666666666666,
+      "n_nodes_evaluated": 200,
+      "n_noise_draws": 3
+    }
+  },
+  "model_AUROC": 0.9815217391304348,
+  "model_AUPRC": 0.9107914979226063
+}

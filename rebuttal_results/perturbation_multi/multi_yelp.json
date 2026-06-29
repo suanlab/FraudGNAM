@@ -1,0 +1,163 @@
+{
+  "dataset": "yelp",
+  "n_trials": 3,
+  "per_trial": [
+    {
+      "dataset": "yelp",
+      "trial": 0,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9808333333333331,
+          "rho_median": 0.9999999999999999,
+          "rho_std": 0.05147140522227421,
+          "rho_q10": 0.8999999999999998,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.9366666666666666,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.8894999999999997,
+          "rho_median": 0.8999999999999998,
+          "rho_std": 0.14789551491959899,
+          "rho_q10": 0.7,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.7366666666666667,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.7568333333333331,
+          "rho_median": 0.8999999999999998,
+          "rho_std": 0.2673698541139013,
+          "rho_q10": 0.3,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.5916666666666667,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.8788045342898358,
+      "model_AUPRC": 0.6274080093950405
+    },
+    {
+      "dataset": "yelp",
+      "trial": 1,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9808333333333333,
+          "rho_median": 0.9999999999999999,
+          "rho_std": 0.05337888679576932,
+          "rho_q10": 0.8999999999999998,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.9483333333333334,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.9046666666666664,
+          "rho_median": 0.8999999999999998,
+          "rho_std": 0.14216735052590504,
+          "rho_q10": 0.7,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.7916666666666666,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.7936666666666665,
+          "rho_median": 0.8999999999999998,
+          "rho_std": 0.24377562543362602,
+          "rho_q10": 0.49999999999999994,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.6533333333333333,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.8788358220593395,
+      "model_AUPRC": 0.6372194158482688
+    },
+    {
+      "dataset": "yelp",
+      "trial": 2,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9838333333333332,
+          "rho_median": 0.9999999999999999,
+          "rho_std": 0.04570162895224732,
+          "rho_q10": 0.8999999999999998,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.9583333333333334,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.9076666666666665,
+          "rho_median": 0.9999999999999999,
+          "rho_std": 0.16423932402307173,
+          "rho_q10": 0.7,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.8183333333333334,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.7855,
+          "rho_median": 0.8999999999999998,
+          "rho_std": 0.2587915828100545,
+          "rho_q10": 0.49999999999999994,
+          "rho_q90": 0.9999999999999999,
+          "top_component_match_rate": 0.6516666666666666,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.8775735408787867,
+      "model_AUPRC": 0.6162096842392302
+    }
+  ],
+  "averaged": {
+    "0.01": {
+      "rho_mean_avg": 0.9818333333333332,
+      "rho_mean_std": 0.0014142135623730963,
+      "rho_median_avg": 0.9999999999999999,
+      "top_match_avg": 0.9477777777777777,
+      "top_match_std": 0.00885409858361626
+    },
+    "0.05": {
+      "rho_mean_avg": 0.9006111111111109,
+      "rho_mean_std": 0.007951628453450833,
+      "rho_median_avg": 0.9333333333333331,
+      "top_match_avg": 0.7822222222222223,
+      "top_match_std": 0.03400254166244301
+    },
+    "0.1": {
+      "rho_mean_avg": 0.7786666666666665,
+      "rho_mean_std": 0.01579439656849746,
+      "rho_median_avg": 0.8999999999999998,
+      "top_match_avg": 0.6322222222222222,
+      "top_match_std": 0.028685179207612394
+    }
+  },
+  "model_AUROC_mean": 0.8784046324093207,
+  "model_AUROC_std": 0.00058780925490283
+}
