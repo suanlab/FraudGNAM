@@ -69,7 +69,8 @@ Datasets are indexed `0=reddit 1=weibo 2=amazon 3=yelp 4=tfinance 5=elliptic
 
 Each result in the paper maps to a script below. Most experiment scripts accept
 `--gpu`, `--datasets` (dataset *names*, e.g. `yelp,amazon`), and `--trials`.
-Pre-computed per-trial outputs (≈410 runs) are in `rebuttal_results/`.
+Running a script writes its per-trial outputs to `rebuttal_results/` (created on
+first run; not shipped in this repository).
 
 | Paper item | Script |
 |---|---|
@@ -115,8 +116,8 @@ models/
 utils.py                   # Dataset loader + model registry
 benchmark.py               # main benchmark entrypoint
 exp_*.py / run_*.py / evaluate_*.py   # paper experiment scripts
-rebuttal_results/          # pre-computed per-trial JSON outputs (≈410 runs)
-rebuttal_figures/          # generated figures
+                           # (per-trial outputs and figures are written to
+                           #  rebuttal_results/ and rebuttal_figures/ at run time)
 ```
 
 ## Citation
