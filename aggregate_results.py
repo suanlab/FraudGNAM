@@ -14,7 +14,7 @@ import json
 import os
 
 
-RESULT_DIR = "rebuttal_results"
+RESULT_DIR = "results"
 
 
 def load_json(name):

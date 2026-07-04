@@ -143,7 +143,7 @@ def main():
               f"gap_tau_order={gtao:.3f}  gap_tau_nce={gtnc:.3f}  "
               f"gap_n_f_R1={gnf:>4}  unchanged={r['config_unchanged_under_LODO']}")
 
-    out = Path("rebuttal_results/refined_lodo_analysis.json")
+    out = Path("results/refined_lodo_analysis.json")
     out.parent.mkdir(exist_ok=True)
     with open(out, "w") as f:
         json.dump({

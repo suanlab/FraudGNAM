@@ -5,7 +5,7 @@ polynomial bank does NOT achieve a sharp high-pass shape on its
 own (motivating the high-pass branch in §4.6).
 
 Output:
-    rebuttal_results/filter_response_<dataset>.json
+    results/filter_response_<dataset>.json
         For each band j, samples (lambda, g_j(lambda)) with
         lambda in [0, 2] over 200 grid points.
 """

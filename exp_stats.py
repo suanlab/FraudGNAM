@@ -188,7 +188,7 @@ def main():
         "binomial_p_one_sided": float(binom_p),
     }
 
-    out = "rebuttal_results/statistical_tests.json"
+    out = "results/statistical_tests.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         json.dump(results, f, indent=2)

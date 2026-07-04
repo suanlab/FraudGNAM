@@ -1,0 +1,163 @@
+{
+  "dataset": "tolokers",
+  "n_trials": 3,
+  "per_trial": [
+    {
+      "dataset": "tolokers",
+      "trial": 0,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9861904761904763,
+          "rho_median": 1.0,
+          "rho_std": 0.035222004048052064,
+          "rho_q10": 0.942857142857143,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.96,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.9336190476190477,
+          "rho_median": 0.942857142857143,
+          "rho_std": 0.10362985762940258,
+          "rho_q10": 0.8285714285714287,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.83,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.8587619047619047,
+          "rho_median": 0.942857142857143,
+          "rho_std": 0.18009095711464004,
+          "rho_q10": 0.6571428571428573,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.6833333333333333,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.7993090971696911,
+      "model_AUPRC": 0.4865793757953255
+    },
+    {
+      "dataset": "tolokers",
+      "trial": 1,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9922857142857143,
+          "rho_median": 1.0,
+          "rho_std": 0.02238378908061459,
+          "rho_q10": 0.942857142857143,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.9683333333333334,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.9473333333333335,
+          "rho_median": 0.942857142857143,
+          "rho_std": 0.08720351778878661,
+          "rho_q10": 0.8285714285714287,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.8466666666666667,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.8720000000000001,
+          "rho_median": 0.942857142857143,
+          "rho_std": 0.18069314764385,
+          "rho_q10": 0.6571428571428573,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.7133333333333334,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.7998001784024574,
+      "model_AUPRC": 0.4934207743974081
+    },
+    {
+      "dataset": "tolokers",
+      "trial": 2,
+      "num_eval_nodes": 200,
+      "sigma_list": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "per_sigma": {
+        "0.01": {
+          "rho_mean": 0.9930476190476191,
+          "rho_median": 1.0,
+          "rho_std": 0.019253883196399327,
+          "rho_q10": 0.942857142857143,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.98,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.05": {
+          "rho_mean": 0.9631428571428573,
+          "rho_median": 1.0,
+          "rho_std": 0.06685897433388871,
+          "rho_q10": 0.8857142857142858,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.8766666666666667,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        },
+        "0.1": {
+          "rho_mean": 0.9150476190476191,
+          "rho_median": 0.942857142857143,
+          "rho_std": 0.11211979340224612,
+          "rho_q10": 0.7714285714285715,
+          "rho_q90": 1.0,
+          "top_component_match_rate": 0.76,
+          "n_nodes_evaluated": 200,
+          "n_noise_draws": 3
+        }
+      },
+      "model_AUROC": 0.8055403045855938,
+      "model_AUPRC": 0.4946010839908553
+    }
+  ],
+  "averaged": {
+    "0.01": {
+      "rho_mean_avg": 0.9905079365079366,
+      "rho_mean_std": 0.0030687100885319245,
+      "rho_median_avg": 1.0,
+      "top_match_avg": 0.9694444444444444,
+      "top_match_std": 0.008202679477907449
+    },
+    "0.05": {
+      "rho_mean_avg": 0.9480317460317461,
+      "rho_mean_std": 0.012063157890108376,
+      "rho_median_avg": 0.961904761904762,
+      "top_match_avg": 0.8511111111111113,
+      "top_match_std": 0.019309052441091993
+    },
+    "0.1": {
+      "rho_mean_avg": 0.8819365079365079,
+      "rho_mean_std": 0.024028747375348568,
+      "rho_median_avg": 0.942857142857143,
+      "top_match_avg": 0.7188888888888889,
+      "top_match_std": 0.03154459903684086
+    }
+  },
+  "model_AUROC_mean": 0.8015498600525808,
+  "model_AUROC_std": 0.0028287837047729957
+}

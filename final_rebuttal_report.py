@@ -16,7 +16,7 @@ Sections:
     [R2-W2]              Single-branch collapsed MLP (deferred)
 
 Output:
-    rebuttal_results/REBUTTAL_REPORT.md
+    results/REBUTTAL_REPORT.md
 """
 
 import json
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-R = Path("rebuttal_results")
+R = Path("results")
 
 
 def L(name):

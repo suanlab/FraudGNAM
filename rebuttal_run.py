@@ -4,7 +4,7 @@ unique JSON/xlsx path, avoiding save-ID collisions when 4 GPUs run in parallel.
 
 Usage:
     python rebuttal_run.py --variant no_highpass --dataset tolokers --gpu 0 --trials 10 \
-        --out_json rebuttal_results/tolokers_no_highpass.json
+        --out_json results/tolokers_no_highpass.json
 """
 import argparse
 import json

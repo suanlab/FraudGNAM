@@ -7,8 +7,8 @@ Both methods are run on the same seed list (SEED_LIST[0:10]) and the same
 GADBench split protocol, so per-trial outcomes are matched.
 
 Outputs:
-    rebuttal_results/real_paired_tests.json   <- machine-readable results
-    rebuttal_results/real_paired_tests.txt    <- human-readable table
+    results/real_paired_tests.json   <- machine-readable results
+    results/real_paired_tests.txt    <- human-readable table
 """
 
 import json
@@ -20,7 +20,7 @@ import numpy as np
 from scipy import stats
 
 
-RESULT_DIR = Path("rebuttal_results")
+RESULT_DIR = Path("results")
 
 
 def load(name):

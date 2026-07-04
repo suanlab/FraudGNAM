@@ -11,7 +11,7 @@ import numpy as np
 from scipy import stats
 
 
-R = Path("rebuttal_results")
+R = Path("results")
 
 
 def nadeau_bengio(diffs, train_ratio=0.4, test_ratio=0.4):

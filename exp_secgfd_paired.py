@@ -5,7 +5,7 @@ FraudGNAM (which uses the same seeds and same GADBench split protocol).
 
 Usage:
     python exp_secgfd_paired.py --dataset yelp --gpu 0 --trials 10 \
-        --out_json rebuttal_results/secgfd_yelp_paired.json
+        --out_json results/secgfd_yelp_paired.json
 """
 
 import argparse

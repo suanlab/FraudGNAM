@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-RESULT_DIR = Path("rebuttal_results")
+RESULT_DIR = Path("results")
 FIG_DIR = Path("rebuttal_figures")
 FIG_DIR.mkdir(exist_ok=True)
 

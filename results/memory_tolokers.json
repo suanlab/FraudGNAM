@@ -1,0 +1,29 @@
+{
+  "dataset": "tolokers",
+  "variants": {
+    "full": {
+      "peak_MB": 1034.43798828125,
+      "n_params": 120888
+    },
+    "no_highpass": {
+      "peak_MB": 933.548828125,
+      "n_params": 109105
+    },
+    "no_nce": {
+      "peak_MB": 1020.54736328125,
+      "n_params": 119534
+    },
+    "no_efi": {
+      "peak_MB": 858.17333984375,
+      "n_params": 100273
+    },
+    "order2": {
+      "peak_MB": 931.845703125,
+      "n_params": 109090
+    },
+    "order4": {
+      "peak_MB": 1033.2578125,
+      "n_params": 120888
+    }
+  }
+}
