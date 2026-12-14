@@ -104,6 +104,29 @@ python evaluate_faithfulness.py --datasets amazon,yelp --gpu 0 --trial 0
 python run_threshold_sensitivity.py --sweep h_order --datasets all --gpu 0 --trials 10
 ```
 
+## Note on the configuration rule (changed after the paper)
+
+The adaptive rule reads two label statistics, the fraud ratio and the edge
+homophily. In the code used for the paper these were computed from **all** node
+labels, validation and test nodes included. The rule now reads **training labels
+only** (homophily over edges whose two endpoints are both training nodes).
+
+- Effect on the paper's setting (fully supervised, 10 trials, 7 datasets): the
+  resolved configuration changes on Reddit in 2 of 10 trials (high-pass filters
+  0 → 1) and on Questions in 5 of 10 trials (dropout 0.1 → 0.2). The other five
+  datasets are unchanged. Re-running both rules in one environment gave mean test
+  AUPRC 0.1865 → 0.1866 on Questions and 0.0901 → 0.0863 on Reddit (refined rule;
+  0.0686 → 0.0713 with the base rule). On Reddit, trials whose configuration did
+  not change still differed by up to 0.014 between the two runs, so these Reddit
+  differences are within run-to-run noise.
+- To reproduce the paper's numbers exactly, set `FRAUDGNAM_CONFIG_LABELS=all`
+  (or `train_config["config_labels"] = "all"`). The files in `results/` were
+  produced with that behaviour and have not been regenerated.
+- With label-sampled training sets (`--semi_supervised 1`: 20 fraud + 80 normal
+  labels) the training labels cannot estimate either statistic, and a warning is
+  printed. Supply prior estimates with
+  `train_config["config_stats"] = {"homophily": ..., "fraud_ratio": ...}`.
+
 ## Repository structure
 
 ```

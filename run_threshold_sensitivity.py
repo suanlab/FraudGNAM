@@ -87,7 +87,7 @@ class ThresholdFraudGNAMDetector(FraudGNAMDetector):
             homophily = self.homophily
 
             labels_np = self.labels.cpu().numpy()
-            fraud_ratio = labels_np.mean()
+            fraud_ratio = self.fraud_ratio  # from the base rule (training labels by default)
             train_fraud_count = labels_np[self.train_mask.cpu().numpy()].sum()
 
             # Highpass: use h_nce as the upper threshold (h < h_nce enables HP)

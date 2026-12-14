@@ -3,6 +3,8 @@ FraudGNAM Detector for GADBench integration.
 INherent Spectral Interaction Graph neTwork - Inherently Interpretable GNN.
 """
 
+import os
+
 import torch
 import torch.nn.functional as F
 import numpy as np
@@ -42,6 +44,52 @@ def _fraudgnam_nce_loss(nce_emb, original_features, labels, train_mask):
     return loss
 
 
+MIN_LABEL_EDGES = 5000
+
+
+def config_label_stats(graph, labels_np, train_mask_np, mode="train"):
+    """Fraud ratio and edge homophily used by the configuration rule.
+
+    mode="train" (default): only training labels are read. The fraud ratio is the
+        training fraud ratio and homophily is computed over edges whose two endpoints
+        are both training nodes.
+    mode="all": every label is read, including validation and test nodes. This is
+        the behaviour of the original release (the paper's numbers); it leaks
+        held-out labels into model configuration and is kept for reproduction only.
+
+    With label-sampled training sets (GADBench's semi-supervised splits: 20 fraud +
+    80 normal labels) the training fraud ratio is 0.2 by construction and only a few
+    hundred edges join two training nodes, so neither statistic can be estimated
+    from the training labels. A warning is printed when fewer than MIN_LABEL_EDGES
+    edges are available (homophily falls back to 0.5 when there are none); in that
+    regime pass prior estimates through train_config["config_stats"] =
+    {"homophily": ..., "fraud_ratio": ...}, which bypasses label statistics.
+
+    Returns (fraud_ratio, homophily, number of edges used for homophily).
+    """
+    if mode not in ("train", "all"):
+        raise ValueError(f"config_labels must be 'train' or 'all', got {mode!r}")
+    src, dst = graph.edges()
+    src, dst = src.cpu().numpy(), dst.cpu().numpy()
+    if mode == "all":
+        fraud_ratio = labels_np.mean()
+        keep = np.ones(len(src), dtype=bool)
+    else:
+        train_mask_np = train_mask_np.astype(bool)
+        fraud_ratio = labels_np[train_mask_np].mean()
+        keep = train_mask_np[src] & train_mask_np[dst]
+    n_edges = int(keep.sum())
+    homophily = (labels_np[src[keep]] == labels_np[dst[keep]]).mean() if n_edges > 0 else 0.5
+    if mode == "train" and n_edges < MIN_LABEL_EDGES:
+        print(
+            f"Warning: only {n_edges} edges join two training nodes; the homophily "
+            f"({homophily:.3f}) and fraud-ratio ({fraud_ratio:.3f}) estimates used by "
+            f"the configuration rule are unreliable. For label-sampled splits pass "
+            f"train_config['config_stats'] instead."
+        )
+    return float(fraud_ratio), float(homophily), n_edges
+
+
 class FraudGNAMDetector(BaseDetector):
     """
     FraudGNAM detector with adaptive configuration based on graph properties.
@@ -62,13 +110,23 @@ class FraudGNAMDetector(BaseDetector):
         avg_degree = num_edges / num_nodes
 
         labels_np = self.labels.cpu().numpy()
-        fraud_ratio = labels_np.mean()
-
-        # Compute homophily (edge homophily ratio)
-        src, dst = graph.edges()
-        same_label = labels_np[src.cpu().numpy()] == labels_np[dst.cpu().numpy()]
-        homophily = same_label.mean() if len(same_label) > 0 else 0.5
+        # Label statistics for the configuration rule. Default "train": training labels only.
+        # "all" reproduces the original (paper) behaviour, which also read validation/test labels.
+        config_labels = train_config.get(
+            "config_labels", os.environ.get("FRAUDGNAM_CONFIG_LABELS", "train")
+        )
+        fraud_ratio, homophily, n_label_edges = config_label_stats(
+            graph, labels_np, self.train_mask.cpu().numpy(), config_labels
+        )
+        config_stats = train_config.get("config_stats")
+        if config_stats is not None:  # user-supplied priors; no label statistics used
+            fraud_ratio = float(config_stats["fraud_ratio"])
+            homophily = float(config_stats["homophily"])
+            config_labels = "given"
+        self.config_labels = config_labels
+        self.fraud_ratio = fraud_ratio
         self.homophily = homophily
+        self.n_label_edges = n_label_edges
 
         # Classification thresholds
         high_homophily = homophily > 0.9
